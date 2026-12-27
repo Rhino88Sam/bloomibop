@@ -1,0 +1,39 @@
+name: Deploy Bloomibop to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Verify and extract static site
+        run: |
+          echo "2ae1d5b587eb4ea043373d2160987180c7a71830a780745b047fe36d0d45a64f  Bloomibop_Discovery_Garden_GitHub_Pages_v44.zip" | sha256sum -c -
+          unzip -q Bloomibop_Discovery_Garden_GitHub_Pages_v44.zip -d _site
+          test -f _site/index.html
+          test -f _site/adventure/index.html
+          test -f _site/bounce/index.html
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
