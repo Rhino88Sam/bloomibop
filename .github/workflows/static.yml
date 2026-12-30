@@ -25,8 +25,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Verify and extract static site
         run: |
-          echo "ae5d09347706da1eae45dcea6bf3bb6e69464113b75e7117223c29d34aca722a  Bloomibop_Discovery_Garden_GitHub_Pages_v46.zip" | sha256sum -c -
-          unzip -q Bloomibop_Discovery_Garden_GitHub_Pages_v46.zip -d _site
+          echo "0ee67a2e715757d0ba2b21f2e28c5a954e7a5e9508ba45f5cfeb91db3796fa8d  Bloomibop_Discovery_Garden_GitHub_Pages_v47_Embed.zip" | sha256sum -c -
+          unzip -q Bloomibop_Discovery_Garden_GitHub_Pages_v47_Embed.zip -d _site
           test -f _site/index.html
           test -f _site/adventure/index.html
           test -f _site/bounce/index.html
