@@ -31,6 +31,10 @@ jobs:
           test -f _site/adventure/index.html
           test -f _site/bounce/index.html
           test -f _site/rally-panel.js
+          (cd garden-rally-audio/p6-flash-v1 && sha256sum -c SHA256SUMS)
+          mkdir -p _site/garden-rally-audio
+          cp -a garden-rally-audio/p6-flash-v1 _site/garden-rally-audio/
+          test "$(find _site/garden-rally-audio/p6-flash-v1 -maxdepth 1 -type f -name '*.mp3' | wc -l)" -eq 37
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
